@@ -1,0 +1,125 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "published_at": "09:45:00",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "published_at": "11:59:59",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "published_at": "16:00:01",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "published_at": "17:30:00",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "published_at": "19:00:00",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "published_at": "08:00:00",
+      "title_en": "Final exam timetable",
+      "title_bn": "চূড়ান্ত পরীক্ষার সময়সূচি",
+      "body_en": "Check your room and seat before Friday.",
+      "body_bn": "শুক্রবারের আগে কক্ষ ও আসন নম্বর দেখে নিন।",
+      "is_read": false,
+      "attachment": "https://example.org/timetable.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "published_at": "10:15:00",
+      "title_en": "Extra revision class on fractions and decimals for both morning and afternoon groups",
+      "title_bn": "সকাল ও বিকেলের দুই শাখার জন্য ভগ্নাংশ ও দশমিকের অতিরিক্ত রিভিশন ক্লাস",
+      "body_en": "Bring your workbook on Thursday.",
+      "body_bn": "বৃহস্পতিবার অনুশীলন খাতা নিয়ে আসুন।",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "published_at": "12:30:00",
+      "title_en": "Science fair registration",
+      "title_bn": "বিজ্ঞান মেলার নিবন্ধন",
+      "body_en": "Form a team of three. Give your teacher a short description of the experiment by Wednesday. Include the materials you need and the name of the person who will present your results. Each team has five minutes.",
+      "body_bn": "তিনজনের দল গঠন করুন। বুধবারের মধ্যে শিক্ষককে পরীক্ষার সংক্ষিপ্ত বিবরণ দিন। কী কী উপকরণ লাগবে এবং কে ফলাফল উপস্থাপন করবে তা লিখুন। প্রতিটি দল পাঁচ মিনিট সময় পাবে।",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "general",
+      "published_at": "13:00:00",
+      "title_en": "Library hours",
+      "title_bn": "গ্রন্থাগারের সময়সূচি",
+      "body_en": "The library closes at four today.",
+      "body_bn": "আজ গ্রন্থাগার চারটায় বন্ধ হবে।",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "published_at": "14:00:00",
+      "title_en": "Poetry workshop",
+      "title_bn": "কবিতার কর্মশালা",
+      "body_en": "Bring a poem you love.",
+      "body_bn": "আপনার প্রিয় একটি কবিতা নিয়ে আসুন।",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "exams",
+      "published_at": "15:30:00",
+      "title_en": "Quiz results",
+      "title_bn": "কুইজের ফলাফল",
+      "body_en": "Collect your paper in class.",
+      "body_bn": "ক্লাসে উত্তরপত্র সংগ্রহ করুন।",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "published_at": "18:00:00",
+      "title_en": "Book exchange",
+      "title_bn": "বই বিনিময়",
+      "body_en": "Leave used books at reception.",
+      "body_bn": "পুরোনো বই অভ্যর্থনা ডেস্কে জমা দিন।",
+      "is_read": false
+    }
+  ]
+}

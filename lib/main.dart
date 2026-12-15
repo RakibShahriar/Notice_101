@@ -1,13 +1,26 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'features/notices/data/local.dart';
+import 'features/notices/presentation/board.dart';
 
 import 'app/app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  runApp(const Notice101());
+  final prefs = await SharedPreferences.getInstance();
+  runApp(
+    ProviderScope(
+      overrides: [
+        repositoryProvider.overrideWithValue(Local(prefs)),
+        preferencesProvider.overrideWithValue(prefs),
+      ],
+      child: const Notice101(),
+    ),
+  );
 }
 
 class Notice101 extends StatelessWidget {
@@ -20,7 +33,7 @@ class Notice101 extends StatelessWidget {
       fallbackLocale: const Locale('en'),
       useOnlyLangCode: true,
       path: 'assets/translations',
-      child: const ProviderScope(child: NoticeApp()),
+      child: const NoticeApp(),
     );
   }
 }

@@ -15,3 +15,9 @@ start
 ````text
 start phase 02
 ````
+
+## 3
+
+````text
+read the rest of the prompts to understand the project and the goal. Finish the whole project ask me if need anything
+````
