@@ -1,8 +1,32 @@
 # Notice 101 acceptance plan
 
-The assessment covers one student notice board at `/notices`. All checks below
-are planned. No app behavior has been verified yet. Page numbers refer to the
-four-page assessment brief kept outside the repository.
+The assessment covers one student notice board at `/notices`. Page numbers
+refer to the four-page assessment brief kept outside the repository.
+
+## Verification record
+
+At commit `fca269b`, a fresh Git archive passed locked package resolution,
+generation, formatting, analysis and all eight tests in `test/notices_test.dart`.
+The table below lists acceptance targets. The following record distinguishes
+automated results from outstanding checks.
+
+The clean export also built the release web app. Both Android APKs built
+with Kotlin incremental compilation disabled. Android SDK tools verified
+v2 signatures, the debug flag on the debug variant only, and packaged JSON
+for notices and both languages. Android reported a missing Cupertino icon
+font during tree shaking. The notice board uses Material icons. Inspect
+system menus and icons during phone review.
+
+| Area | Verified by automated checks | Remaining verification |
+| --- | --- | --- |
+| Toolchain and structure | Flutter 3.50.3 stable, Dart 3.14.3, generated models and providers, no data import in presentation | iOS build requires macOS |
+| Fixture and API | 12 IDs, bilingual fields, times, round trips, malformed input, seven unread, offline rejection, one-shot failures, concurrent saves and repeat bulk counts | Check offline behavior on an actual network interface |
+| List and states | Skeleton at 4,999 ms, load retry, empty inbox, retained cards on refresh error, filters and caught up | Phone comparison with both wireframes and pull gesture |
+| Writes | Immediate decrement, retained expansion, duplicate suppression, out-of-order rollback, refresh overlap, bulk rollback, Retry, reset, storage failure and repository restart | Force-close and reopen the process |
+| Localization and theme | English and Bangla at 320 logical pixels and double text scale, dark theme, visible translated titles | Physical glyphs, screen reader, contrast and saved settings after restart |
+| Optional work | Category filtering and attachment visibility | Verify preview on phone. Swipe and Undo deferred |
+
+See [phone checks and captures](phone.md) before submission.
 
 ## Decisions from the brief
 
@@ -71,11 +95,11 @@ Attempt these only after mandatory checks pass.
 
 ## Submission evidence
 
-- [ ] Inspect `git log --oneline` for at least three meaningful commits and
+- [x] Inspect `git log --oneline` for at least three meaningful commits and
   check `git status`. Verify setup and generation from a clean checkout.
-- [ ] Record SDK versions and actual results of `dart format --output=none --set-exit-if-changed .`,
+- [x] Record SDK versions and actual results of `dart format --output=none --set-exit-if-changed .`,
   `flutter analyze`, `flutter test` and available device tests.
-- [ ] Write a README covering setup, run commands, debug scenarios, decisions,
+- [x] Write a README covering setup, run commands, debug scenarios, decisions,
   cuts, limitations and future improvements. Explain the files and choices.
 - [ ] Link the [numbered AI prompt log](ai-prompts.md) from the README.
   Check for missing planning or debugging messages before submission.
