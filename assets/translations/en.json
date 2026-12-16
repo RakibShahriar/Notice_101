@@ -1,4 +1,5 @@
 {
+  "english":"English","bangla":"বাংলা","toRead":"Mark read","toUnread":"Mark unread","didRead":"Marked as read","didUnread":"Marked as unread","undo":"Undo","unreadError":"Couldn't mark as unread",
   "notices": {
     "title": "Notices",
     "emptyTitle": "No notices yet",

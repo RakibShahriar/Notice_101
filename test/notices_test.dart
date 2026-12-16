@@ -138,6 +138,53 @@ void main() {
     await tester.pump();
   }
 
+  test(
+    'unread survives restart, failed undo retries and stale Undo is harmless',
+    () async {
+      final container = ProviderContainer(
+        overrides: [repositoryProvider.overrideWithValue(repo)],
+      );
+      addTearDown(container.dispose);
+      final ctrl = container.read(controllerProvider.notifier);
+      Board current() => container.read(controllerProvider);
+      await ctrl.refresh();
+      final holiday = current().items[1];
+      final first = ctrl.toggle(holiday);
+      await ctrl.toggle(holiday);
+      await ctrl.save(null);
+      expect(current().count, 8);
+      await first;
+      expect((await create().fetch())[1].isRead, false);
+      final undo = current().alert!.retry;
+      repo.switches.add(Fault.save);
+      await undo();
+      expect(current().count, 8);
+      await current().alert!.retry();
+      expect(current().count, 7);
+      await ctrl.toggle(holiday);
+      await undo();
+      expect(current().count, 8);
+      await ctrl.save(null);
+      expect(current().count, 0);
+    },
+  );
+  testWidgets('swipe, Undo, accessible toggle and unread filter', (
+    tester,
+  ) async {
+    await mount(tester);
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('Class rescheduled'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('6'), findsOneWidget);
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.text('7'), findsOneWidget);
+    await tester.tap(find.text('Unread'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Mark read').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Class rescheduled'), findsNothing);
+  });
   testWidgets('delay, expand, rollback, retry, caught up', (tester) async {
     repo = Local(prefs, online: () async => true);
     await mount(tester);

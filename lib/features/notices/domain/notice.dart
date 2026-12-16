@@ -25,7 +25,7 @@ enum Fault { load, save, empty, offline }
 abstract interface class Repository {
   Set<Fault> get switches;
   Future<List<Notice>> fetch({bool unread = false});
-  Future<bool> read(String? id);
+  Future<bool> read(String? id, {bool value = true});
   Future<bool> persist();
   Future<void> reset();
 }

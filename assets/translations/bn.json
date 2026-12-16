@@ -1,4 +1,5 @@
 {
+  "english":"English","bangla":"বাংলা","toRead":"পঠিত করুন","toUnread":"অপঠিত করুন","didRead":"পঠিত হিসেবে চিহ্নিত হয়েছে","didUnread":"অপঠিত হিসেবে চিহ্নিত হয়েছে","undo":"ফিরিয়ে নিন","unreadError":"অপঠিত করা যায়নি",
   "notices": {
     "title": "নোটিশ",
     "emptyTitle": "এখনও কোনো নোটিশ নেই",

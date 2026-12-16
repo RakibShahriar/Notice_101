@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppSpacing {
+  static const tiny = 4.0, chip = 6.0, gap = 10.0, inset = 12.0, card = 14.0;
   static const small = 8.0;
   static const medium = 16.0;
   static const large = 24.0;

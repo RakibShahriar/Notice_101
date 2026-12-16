@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app.dart';
+import '../../../app/theme.dart';
 import '../domain/notice.dart';
 import 'board.dart';
 
@@ -29,7 +30,15 @@ class NoticesScreen extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(t(next.key)),
-            action: SnackBarAction(label: t('retry'), onPressed: next.retry),
+            persist: false,
+            action: SnackBarAction(
+              label: t(
+                next.key == 'didRead' || next.key == 'didUnread'
+                    ? 'undo'
+                    : 'retry',
+              ),
+              onPressed: next.retry,
+            ),
           ),
         );
       }
@@ -55,7 +64,12 @@ class NoticesScreen extends ConsumerWidget {
                 slivers: [
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.medium,
+                        AppSpacing.inset,
+                        AppSpacing.small,
+                        AppSpacing.tiny,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -64,7 +78,7 @@ class NoticesScreen extends ConsumerWidget {
                               Expanded(
                                 child: Wrap(
                                   crossAxisAlignment: WrapCrossAlignment.center,
-                                  spacing: 10,
+                                  spacing: AppSpacing.gap,
                                   children: [
                                     Text(
                                       t('notices.title'),
@@ -129,9 +143,9 @@ class NoticesScreen extends ConsumerWidget {
                                           v == ref.read(modeProvider).name,
                                       child: Text(
                                         v == 'en'
-                                            ? 'English'
+                                            ? t('english')
                                             : v == 'bn'
-                                            ? 'বাংলা'
+                                            ? t('bangla')
                                             : t(v),
                                       ),
                                     ),
@@ -141,7 +155,7 @@ class NoticesScreen extends ConsumerWidget {
                           ),
                           if (!waiting && !error)
                             Wrap(
-                              spacing: 6,
+                              spacing: AppSpacing.chip,
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 for (final u in [false, true])
@@ -165,7 +179,7 @@ class NoticesScreen extends ConsumerWidget {
                             ),
                           if (!waiting && !error)
                             Wrap(
-                              spacing: 6,
+                              spacing: AppSpacing.chip,
                               children: [
                                 for (final category in Category.values)
                                   FilterChip(
@@ -188,11 +202,11 @@ class NoticesScreen extends ConsumerWidget {
                     SliverList.builder(
                       itemCount: 6,
                       itemBuilder: (_, i) => ListTile(
-                        contentPadding: const EdgeInsets.all(16),
+                        contentPadding: const EdgeInsets.all(AppSpacing.medium),
                         leading: const CircleAvatar(),
                         title: LinearProgressIndicator(
                           value: 0,
-                          minHeight: 14,
+                          minHeight: AppSpacing.card,
                           color: colors.surfaceContainerHighest,
                         ),
                         subtitle: const FractionallySizedBox(
@@ -200,7 +214,7 @@ class NoticesScreen extends ConsumerWidget {
                           widthFactor: .55,
                           child: LinearProgressIndicator(
                             value: 0,
-                            minHeight: 10,
+                            minHeight: AppSpacing.gap,
                           ),
                         ),
                       ),
@@ -209,7 +223,7 @@ class NoticesScreen extends ConsumerWidget {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: Padding(
-                        padding: const EdgeInsets.all(24),
+                        padding: const EdgeInsets.all(AppSpacing.large),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -228,7 +242,7 @@ class NoticesScreen extends ConsumerWidget {
                                     : colors.onPrimaryContainer,
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: AppSpacing.medium),
                             Text(
                               t(title),
                               textAlign: TextAlign.center,
@@ -250,16 +264,33 @@ class NoticesScreen extends ConsumerWidget {
                     )
                   else
                     SliverPadding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(AppSpacing.inset),
                       sliver: SliverList.builder(
                         itemCount: rows.length,
                         itemBuilder: (_, i) {
                           final n = rows[i];
-                          return NoticeCard(
+                          final toggle =
+                              b.busy || b.pending.contains(n.id) || ctrl.bulk
+                              ? null
+                              : () => ctrl.toggle(n);
+                          return Dismissible(
                             key: ValueKey(n.id),
-                            notice: n,
-                            expanded: b.open == n.id,
-                            onTap: () => ctrl.tap(n),
+                            direction: toggle == null
+                                ? DismissDirection.none
+                                : DismissDirection.horizontal,
+                            background: Center(
+                              child: Text(t(n.isRead ? 'toUnread' : 'toRead')),
+                            ),
+                            confirmDismiss: (_) async {
+                              toggle?.call();
+                              return false;
+                            },
+                            child: NoticeCard(
+                              notice: n,
+                              toggle: toggle,
+                              expanded: b.open == n.id,
+                              onTap: () => ctrl.tap(n),
+                            ),
                           );
                         },
                       ),
@@ -278,10 +309,12 @@ class NoticeCard extends StatelessWidget {
   const NoticeCard({
     super.key,
     required this.notice,
+    required this.toggle,
     required this.expanded,
     required this.onTap,
   });
   final Notice notice;
+  final VoidCallback? toggle;
   final bool expanded;
   final VoidCallback onTap;
   @override
@@ -310,7 +343,7 @@ class NoticeCard extends StatelessWidget {
                 : const Duration(milliseconds: 180),
             alignment: Alignment.topCenter,
             child: Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(AppSpacing.card),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -325,7 +358,7 @@ class NoticeCard extends StatelessWidget {
                             : c.primary,
                         child: Icon(icon),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: AppSpacing.inset),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -342,7 +375,7 @@ class NoticeCard extends StatelessWidget {
                               ),
                             ),
                             Wrap(
-                              spacing: 8,
+                              spacing: AppSpacing.small,
                               children: [
                                 Text(
                                   '${digits(context, n.publishedAt.substring(0, 5))} · ${t(n.category.name)}',
@@ -363,14 +396,20 @@ class NoticeCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Icon(
-                        expanded ? Icons.expand_less : Icons.expand_more,
-                        color: c.outline,
+                      IconButton(
+                        tooltip: t(n.isRead ? 'toUnread' : 'toRead'),
+                        onPressed: toggle,
+                        icon: Icon(
+                          n.isRead
+                              ? Icons.mark_email_unread_outlined
+                              : Icons.drafts_outlined,
+                          color: c.primary,
+                        ),
                       ),
                     ],
                   ),
                   if (expanded) ...[
-                    const Divider(height: 24),
+                    const Divider(height: AppSpacing.large),
                     Text(
                       bn ? n.bodyBn : n.bodyEn,
                       style: theme.textTheme.bodyLarge,

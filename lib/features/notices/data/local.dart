@@ -67,9 +67,10 @@ class Local implements Repository {
       records ??= [
         for (final row in json['notices'])
           Notice.fromJson(row).copyWith(
-            isRead:
-                row['is_read'] == true ||
-                saved is List && saved.contains(row['id']),
+            isRead: saved is List && saved.contains('!${row['id']}')
+                ? false
+                : row['is_read'] == true ||
+                      saved is List && saved.contains(row['id']),
           ),
       ];
       return {
@@ -83,17 +84,20 @@ class Local implements Repository {
     }
     if (method != 'POST') throw ArgumentError(path);
     final all = path == '/notices/read-all';
+    final value = !path.endsWith('/unread');
     final matches = records!
-        .where((n) => all || path == '/notices/${n.id}/read')
+        .where(
+          (n) => all || path == '/notices/${n.id}/${value ? 'read' : 'unread'}',
+        )
         .toList();
     if (!all && matches.isEmpty) throw ArgumentError(path);
     records = [
       for (final n in records!)
-        matches.contains(n) ? n.copyWith(isRead: true) : n,
+        matches.contains(n) ? n.copyWith(isRead: value) : n,
     ];
     return all
         ? {'updated': matches.where((n) => !n.isRead).length}
-        : {'id': matches.single.id, 'is_read': true};
+        : {'id': matches.single.id, 'is_read': value};
   }
 
   @override
@@ -106,8 +110,12 @@ class Local implements Repository {
   }
 
   @override
-  Future<bool> read(String? id) async {
-    await _client.post(id == null ? '/notices/read-all' : '/notices/$id/read');
+  Future<bool> read(String? id, {bool value = true}) async {
+    await _client.post(
+      id == null
+          ? '/notices/read-all'
+          : '/notices/$id/${value ? 'read' : 'unread'}',
+    );
     return persist();
   }
 
@@ -115,8 +123,8 @@ class Local implements Repository {
   Future<bool> persist() => tail = tail.then((_) async {
     try {
       return await write(key, [
-        for (final n in records!)
-          if (n.isRead) n.id,
+        // Plain IDs preserve v1 reads. A prefix overrides initially read seeds.
+        for (final n in records!) n.isRead ? n.id : '!${n.id}',
       ]);
     } catch (_) {
       return false;

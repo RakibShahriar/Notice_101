@@ -80,36 +80,76 @@ class Controller extends _$Controller {
     if (opening && !n.isRead) save(n.id);
   }
 
-  Future<void> save(String? id) async {
+  final revisions = <String, int>{};
+  int sequence = 0;
+  bool bulk = false;
+  Future<void> toggle(Notice n) =>
+      save(n.id, value: !n.isRead, offerUndo: true);
+
+  Future<void> save(
+    String? id, {
+    bool value = true,
+    bool offerUndo = false,
+    int? expected,
+  }) async {
     if (state.busy && loading != null) await loading;
-    if (!ref.mounted || state.busy || (id == null && idle != null)) return;
+    if (!ref.mounted ||
+        state.busy ||
+        bulk ||
+        state.pending.contains(id) ||
+        (id == null && idle != null)) {
+      return;
+    }
+    // An old snackbar must not undo a more recent edit to this notice.
+    if (expected != null &&
+        (id == null ? sequence : revisions[id]) != expected) {
+      return;
+    }
     final ids = state.items
-        .where((n) => !n.isRead && (id == null || n.id == id))
+        .where((n) => n.isRead != value && (id == null || n.id == id))
         .map((n) => n.id)
         .toSet();
     if (ids.isEmpty) return;
+    bulk = id == null;
+    final version = ++sequence;
+    for (final key in ids) {
+      revisions[key] = version;
+    }
     idle ??= Completer<void>();
     List<Notice> mark(bool value) => [
       for (final n in state.items)
         ids.contains(n.id) ? n.copyWith(isRead: value) : n,
     ];
     state = state.copyWith(
-      items: mark(true),
-      open: id == null ? null : state.open,
+      items: mark(value),
+      open: id == null || (offerUndo && state.open == id) ? null : state.open,
       pending: {...state.pending, ...ids},
     );
     try {
-      final stored = await repo.read(id);
+      final stored = await repo.read(id, value: value);
+      if (ref.mounted && stored && offerUndo) {
+        state = state.copyWith(
+          alert: (
+            key: value ? 'didRead' : 'didUnread',
+            retry: () => save(id, value: !value, expected: version),
+          ),
+        );
+      }
       if (ref.mounted && !stored) warning();
     } catch (_) {
       if (ref.mounted) {
         state = state.copyWith(
-          items: mark(false),
-          alert: (key: 'saveError', retry: () => save(id)),
+          items: mark(!value),
+          alert: (
+            key: value ? 'saveError' : 'unreadError',
+            retry: () =>
+                save(id, value: value, offerUndo: offerUndo, expected: version),
+          ),
         );
       }
     } finally {
       if (ref.mounted) {
+        if (id == null) bulk = false;
         state = state.copyWith(pending: state.pending.difference(ids));
         if (state.pending.isEmpty) {
           idle!.complete();
@@ -129,6 +169,8 @@ class Controller extends _$Controller {
   );
   Future<void> reset() async {
     if (idle != null || state.busy) return;
+    revisions.clear();
+    sequence++;
     state = const Board(busy: true);
     try {
       await repo.reset();

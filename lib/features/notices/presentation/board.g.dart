@@ -81,7 +81,7 @@ final class ControllerProvider extends $NotifierProvider<Controller, Board> {
   }
 }
 
-String _$controllerHash() => r'4edc8de16e0fdc7189b703499dfa283985991f92';
+String _$controllerHash() => r'41dd8b768a7de053aaedc5b37100717b54335479';
 
 abstract class _$Controller extends $Notifier<Board> {
   Board build();
