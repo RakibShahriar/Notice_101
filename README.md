@@ -15,7 +15,7 @@ when marking it read removes it from Unread.
 
 ### Demo evidence
 
-All captures use one Pixel 6 Android 14 emulator. No physical phone was connected.
+The demo is a phone screen recording. The screenshots below were captured separately on a Pixel 6 Android 14 emulator.
 
 | Flow | Screens |
 | --- | --- |
