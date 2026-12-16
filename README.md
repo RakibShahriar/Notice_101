@@ -7,7 +7,7 @@ dark themes, and 12 fictional notices. Seven start unread.
 
 **[Watch the 30-second demo](docs/demo/notice101.mp4)** · [Android downloads](https://github.com/RakibShahriar/Notice_101/releases/latest) · [All screenshots](docs/screenshots)
 
-<img src="docs/screenshots/list.png" width="220" alt="Seven unread notices"> <img src="docs/screenshots/expanded.png" width="220" alt="Class notice expanded in place"> <img src="docs/screenshots/dark.png" width="220" alt="Bangla exam notices in dark mode">
+<img src="docs/screenshots/all.jpg" width="220" alt="All notices in dark mode"> <img src="docs/screenshots/exam-expanded.jpg" width="220" alt="Exam reminder expanded in the Unread list"> <img src="docs/screenshots/bangla-light.jpg" width="220" alt="Bangla notices in light mode">
 
 Swipe a card in either direction or tap its envelope to toggle read status.
 Undo becomes available after the save succeeds. The card stays in All, even
@@ -15,13 +15,13 @@ when marking it read removes it from Unread.
 
 ### Demo evidence
 
-The demo is a phone screen recording. The screenshots below were captured separately on a Pixel 6 Android 14 emulator.
+The phone recording shows expansion, save failure and filtering. The gallery includes eight phone screenshots.
 
-| Flow | Screens |
+| View | Screenshots |
 | --- | --- |
-| Fetch | [Loading](docs/screenshots/loading.png), [empty](docs/screenshots/empty.png), [error](docs/screenshots/error.png), [pull to refresh](docs/screenshots/refreshing.png) |
-| Recovery | [Single rollback](docs/screenshots/rollback.png), [bulk rollback](docs/screenshots/bulk.png), [caught up](docs/screenshots/caught.png) |
-| Extra controls | [Swipe and Undo](docs/screenshots/undo.png), [exam attachment](docs/screenshots/exams.png), [Bangla](docs/screenshots/bangla.png), [debug controls](docs/screenshots/controls.png) |
+| Launch and lists | [Launch](docs/screenshots/launch.jpg), [All](docs/screenshots/all.jpg), [Unread](docs/screenshots/unread.jpg) |
+| Expanded notices | [Exams](docs/screenshots/exam-expanded.jpg), [General](docs/screenshots/general-expanded.jpg) |
+| Language and theme | [English in light mode](docs/screenshots/english-light.jpg), [Bangla in light mode](docs/screenshots/bangla-light.jpg), [Bangla classes in dark mode](docs/screenshots/bangla-classes.jpg) |
 
 ## Run locally
 

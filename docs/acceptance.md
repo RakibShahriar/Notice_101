@@ -10,7 +10,7 @@ On one Pixel 6 emulator, the app retained read state after a process restart,
 showed an error with Wi-Fi and mobile data disabled and recovered on Retry
 after both were restored. Pull to refresh retained the list. The
 [30-second phone recording](demo/notice101.mp4) shows expansion, save failure
-and filtering. The [screenshots](screenshots) are from the emulator.
+and filtering. The eight [phone screenshots](screenshots) cover launch, lists, expanded notices, filters, languages and themes.
 Full phone checks, TalkBack and iOS remain unverified.
 
 At commit `fca269b`, a fresh Git archive passed locked package resolution,
