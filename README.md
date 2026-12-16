@@ -5,6 +5,24 @@ If saving fails, the badge recovers and Retry repeats the original action.
 The single `/notices` screen has English and Bangla text, system, light and
 dark themes, and 12 fictional notices. Seven start unread.
 
+**[Watch the 30-second demo](docs/demo/notice101.mp4)** · [Android downloads](https://github.com/RakibShahriar/Notice_101/releases/latest) · [All screenshots](docs/screenshots)
+
+<img src="docs/screenshots/list.png" width="220" alt="Seven unread notices"> <img src="docs/screenshots/expanded.png" width="220" alt="Class notice expanded in place"> <img src="docs/screenshots/dark.png" width="220" alt="Bangla exam notices in dark mode">
+
+Swipe a card in either direction or tap its envelope to toggle read status.
+Undo becomes available after the save succeeds. The card stays in All, even
+when marking it read removes it from Unread.
+
+### Demo evidence
+
+All captures use one Pixel 6 Android 14 emulator. No physical phone was connected.
+
+| Flow | Screens |
+| --- | --- |
+| Fetch | [Loading](docs/screenshots/loading.png), [empty](docs/screenshots/empty.png), [error](docs/screenshots/error.png), [pull to refresh](docs/screenshots/refreshing.png) |
+| Recovery | [Single rollback](docs/screenshots/rollback.png), [bulk rollback](docs/screenshots/bulk.png), [caught up](docs/screenshots/caught.png) |
+| Extra controls | [Swipe and Undo](docs/screenshots/undo.png), [exam attachment](docs/screenshots/exams.png), [Bangla](docs/screenshots/bangla.png), [debug controls](docs/screenshots/controls.png) |
+
 ## Run locally
 
 Use Flutter 3.50.3 stable with Dart 3.14.3. The project includes Android,
@@ -88,9 +106,10 @@ flutter analyze
 flutter test
 ```
 
-Eight automated tests exercise the repository, concurrent writes and the
-complete widget flow with mock preferences. A simulated restart constructs
-a fresh repository. Physical restart and captures remain manual. See the
+Ten automated tests passed, including failed Undo, stale actions, competing
+writes and a simulated restart. Emulator checks covered process restart,
+offline launch with Wi-Fi and mobile data disabled, reconnect and Retry.
+For a physical device repeat the
 [phone checklist](docs/phone.md) and [acceptance plan](docs/acceptance.md).
 
 ## Design decisions
@@ -109,6 +128,11 @@ in any order. Each failure reverts just the IDs changed by that operation.
 Bulk writes wait for an idle board. Refresh waits for pending writes and
 opening cards pauses during a fetch to avoid stale responses.
 
+The mock also accepts `POST /notices/{id}/unread`. A revision per notice
+prevents stale Undo actions from reversing a newer change. A leading `!` on a
+stored ID preserves explicit unread choices for notices that started read.
+Older lists of plain read IDs remain valid.
+
 The dedicated Dio interceptor resolves or rejects every request locally.
 GET takes five seconds and POST takes 500 ms. The session mock changes only
 on success. A serialized queue writes confirmed IDs to SharedPreferences.
@@ -121,8 +145,7 @@ controls and the app's own text both switch to Bangla.
 
 ## Scope and AI use
 
-Swipe and Undo were deferred to avoid introducing conflicting unread writes
-before phone verification. Future work includes testing those gestures with
+Attachment previews show fictional link details only. Future work includes testing gestures with
 a screen reader and adding device integration tests. Android release builds
 use the template development signing key for assessment use only.
 

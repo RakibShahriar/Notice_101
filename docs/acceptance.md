@@ -5,6 +5,13 @@ refer to the four-page assessment brief kept outside the repository.
 
 ## Verification record
 
+The final swipe implementation passed 10 tests, analysis and formatting.
+On one Pixel 6 emulator, the app retained read state after a process restart,
+showed an error with Wi-Fi and mobile data disabled and recovered on Retry
+after both were restored. Pull to refresh retained the list. See the
+[30-second recording](demo/notice101.mp4) and [screenshots](screenshots).
+Physical hardware, TalkBack and iOS remain unverified.
+
 At commit `fca269b`, a fresh Git archive passed locked package resolution,
 generation, formatting, analysis and all eight tests in `test/notices_test.dart`.
 The table below lists acceptance targets. The following record distinguishes
@@ -24,7 +31,7 @@ system menus and icons during phone review.
 | List and states | Skeleton at 4,999 ms, load retry, empty inbox, retained cards on refresh error, filters and caught up | Phone comparison with both wireframes and pull gesture |
 | Writes | Immediate decrement, retained expansion, duplicate suppression, out-of-order rollback, refresh overlap, bulk rollback, Retry, reset, storage failure and repository restart | Force-close and reopen the process |
 | Localization and theme | English and Bangla at 320 logical pixels and double text scale, dark theme, visible translated titles | Physical glyphs, screen reader, contrast and saved settings after restart |
-| Optional work | Category filtering and attachment visibility | Verify preview on phone. Swipe and Undo deferred |
+| Optional work | Category filtering, attachment visibility, swipe, explicit unread persistence, failed and stale Undo | Check gestures with TalkBack on hardware |
 
 See [phone checks and captures](phone.md) before submission.
 
