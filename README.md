@@ -150,5 +150,5 @@ a screen reader and adding device integration tests. Android release builds
 use the template development signing key for assessment use only.
 
 AI assisted with planning, implementation, debugging, tests and documentation.
-The [numbered prompt log](docs/ai-prompts.md) covers this conversation.
-Any separate planning sessions and personal review remain for the author to verify.
+The [15-step prompt guide](docs/ai-prompts.md) contains the planning templates.
+The conversation transcript is omitted from this version.
